@@ -182,6 +182,9 @@ class AudioFxChainProcessor(
             passthroughBuffer.flip()
             return passthroughBuffer
         }
+        // Copy the final post-FX PCM only while a MochyCast consumer is active.
+        // The tap is non-blocking and never changes the buffer returned to Media3.
+        MochyCastPcmTap.offer(cur)
         return cur
     }
 
