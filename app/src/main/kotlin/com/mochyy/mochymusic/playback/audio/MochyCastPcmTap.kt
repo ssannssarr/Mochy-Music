@@ -28,9 +28,9 @@ object MochyCastPcmTap {
 
         if (!buffers.offer(copy)) {
             // Prefer the newest audio over stale audio when the consumer falls behind.
-            buffers.poll()
+            val discarded = buffers.poll()
+            if (discarded != null) dropped.incrementAndGet()
             if (!buffers.offer(copy)) dropped.incrementAndGet()
-            else dropped.incrementAndGet()
         }
     }
 
